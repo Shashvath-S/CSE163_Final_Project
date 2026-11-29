@@ -44,7 +44,7 @@ def get_acs(variables: list[str], key: str) -> pd.DataFrame:
     return df
 
 
-def main():
+def main() -> None:
     key = os.environ.get("CENSUS_API_KEY").strip()
     lang = get_acs(LANGUAGE_VARS, key)
     hearing = get_acs(ALL_HEARING_VARS + HEARING_DIFFICULTY_VARS, key)
@@ -53,7 +53,7 @@ def main():
     hearing.to_csv("data/b18102_raw.csv", index=False)
     # Verify shapes
     print("B16004:", lang.shape, "B18102:", hearing.shape)
-    # prints (495, 9) and (495, 13) respectively
+    # prints (495, 12) and (495, 13) respectively
 
 
 if __name__ == "__main__":

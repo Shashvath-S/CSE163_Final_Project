@@ -10,7 +10,7 @@ import create_plots
 import validity
 
 
-def main():
+def main() -> None:
     print("1. Fetch and Download data")
     download_acs.main()
     print("2. Clean data")

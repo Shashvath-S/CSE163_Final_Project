@@ -14,7 +14,7 @@ from clean_data import (
 )
 
 
-def pick_high_tracts(cleaned_data):
+def pick_high_tracts(cleaned_data: gpd.GeoDataFrame) -> list[str]:
     random_tract = cleaned_data["GEOID"].iloc[0]
     high_spanish_tract = cleaned_data.sort_values(
         "Spanish_limited_percent", ascending=False
@@ -31,7 +31,7 @@ def pick_high_tracts(cleaned_data):
             near_min_pop_cutoff]
 
 
-def show_tract_data(geoid, language_raw_df, hearing_raw_df, cleaned_data):
+def show_tract_data(geoid: str, language_raw_df: gpd.GeoDataFrame, hearing_raw_df: gpd.GeoDataFrame, cleaned_data: gpd.GeoDataFrame) -> None:
     language_geoid_row = language_raw_df[language_raw_df["GEOID"] == geoid]
     hearing_geoid_row = hearing_raw_df[hearing_raw_df["GEOID"] == geoid]
     cleaned_geoid_row = cleaned_data[cleaned_data["GEOID"] == geoid]
@@ -58,13 +58,13 @@ def show_tract_data(geoid, language_raw_df, hearing_raw_df, cleaned_data):
     print()
 
 
-def count_missing_data(df, columns):
+def count_missing_data(df: gpd.GeoDataFrame, columns: list[str]) -> None:
     for column in columns:
         missing_data = df[df[column] < 0]
         assert len(missing_data) == 0, column + " has missing data."
 
 
-def assert_clean_data(data):
+def assert_clean_data(data: gpd.GeoDataFrame) -> None:
     assert len(data) == 482
     geoids_len = data["GEOID"].str.len()
     assert (geoids_len == 11).all(), "Some GEOIDS not length 11"
@@ -78,7 +78,7 @@ def assert_clean_data(data):
         assert data[col].max() <= 100  # no shares above 100%
 
 
-def main():
+def main() -> None:
     language_raw_data = pd.read_csv(LANGUAGE_PATH, dtype={"GEOID": str})
     hearing_raw_data = pd.read_csv(HEARING_PATH, dtype={"GEOID": str})
     cleaned_data = gpd.read_file(OUTPUT_PATH)

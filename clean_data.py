@@ -21,13 +21,13 @@ HEARING_DIFFICULTY_VARS = ["B18102_016E",
                            "B18102_038E"]
 
 
-def remove_missing_data(df, columns):
+def remove_missing_data(df: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
     for column in columns:
         df = df[df[column] >= 0]
     return df
 
 
-def clean_language_data(df):
+def clean_language_data(df: pd.DataFrame) -> pd.DataFrame:
     all_languages = df[LANGUAGE_ALL]
     spanish = df[SPANISH_LIMITED].sum(axis=1)
     asian_pacific = df[ASIAN_PACFIC_LIMITED].sum(axis=1)
@@ -40,7 +40,7 @@ def clean_language_data(df):
     return final_df
 
 
-def clean_hearing_data(df):
+def clean_hearing_data(df: pd.DataFrame) -> pd.DataFrame:
     all_hearing = df[ALL_HEARING_VARS].sum(axis=1)
     hearing_difficulty = df[HEARING_DIFFICULTY_VARS].sum(axis=1)
 
@@ -53,12 +53,13 @@ def clean_hearing_data(df):
     return final_df
 
 
-def main():
+def main() -> None:
     language_raw_data = pd.read_csv(LANGUAGE_PATH, dtype={"GEOID": str})
     # read GEOID as string to prevent leading zeros from being deleted
     hearing_raw_data = pd.read_csv(HEARING_PATH, dtype={"GEOID": str})
 
     print("Raw Language data length: ", len(language_raw_data))
+    print(language_raw_data.shape)
     print("Raw Hearing data length: ", len(hearing_raw_data))
 
     all_language_columns = ([LANGUAGE_ALL] +

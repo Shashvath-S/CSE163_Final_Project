@@ -6,7 +6,7 @@ import os
 sns.set_theme()
 
 
-def main():
+def main() -> None:
     tracts = gpd.read_file("data/cleaned_tracts.gpkg")
     os.makedirs("plots", exist_ok=True)
 
