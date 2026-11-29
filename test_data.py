@@ -20,18 +20,23 @@ def pick_high_tracts(cleaned_data: gpd.GeoDataFrame) -> list[str]:
         "Spanish_limited_percent", ascending=False
     )["GEOID"].iloc[0]
     high_AAPI_tract = cleaned_data.sort_values(
-        "AAPI_limited_percent",
-        ascending=False)["GEOID"].iloc[0]
+        "AAPI_limited_percent", ascending=False
+        )["GEOID"].iloc[0]
     near_min_pop_cutoff = cleaned_data.sort_values(
-        "language_total_65",
-        ascending=True)["GEOID"].iloc[0]
+        "language_total_65", ascending=True
+        )["GEOID"].iloc[0]
     return [random_tract,
             high_spanish_tract,
             high_AAPI_tract,
             near_min_pop_cutoff]
 
 
-def show_tract_data(geoid: str, language_raw_df: gpd.GeoDataFrame, hearing_raw_df: gpd.GeoDataFrame, cleaned_data: gpd.GeoDataFrame) -> None:
+def show_tract_data(
+    geoid: str,
+    language_raw_df: gpd.GeoDataFrame,
+    hearing_raw_df: gpd.GeoDataFrame,
+    cleaned_data: gpd.GeoDataFrame,
+) -> None:
     language_geoid_row = language_raw_df[language_raw_df["GEOID"] == geoid]
     hearing_geoid_row = hearing_raw_df[hearing_raw_df["GEOID"] == geoid]
     cleaned_geoid_row = cleaned_data[cleaned_data["GEOID"] == geoid]
@@ -42,8 +47,7 @@ def show_tract_data(geoid: str, language_raw_df: gpd.GeoDataFrame, hearing_raw_d
           SPANISH_LIMITED +
           ASIAN_PACFIC_LIMITED])
     print("HEARING")
-    print(hearing_geoid_row[HEARING_DIFFICULTY_VARS +
-                            ALL_HEARING_VARS])
+    print(hearing_geoid_row[HEARING_DIFFICULTY_VARS + ALL_HEARING_VARS])
     print("CLEANED DATA")
     print(
         cleaned_geoid_row[
@@ -69,9 +73,11 @@ def assert_clean_data(data: gpd.GeoDataFrame) -> None:
     geoids_len = data["GEOID"].str.len()
     assert (geoids_len == 11).all(), "Some GEOIDS not length 11"
     assert data["GEOID"].nunique() == len(data)
-    columns = ["Spanish_limited_percent",
-               "AAPI_limited_percent",
-               "hearing_difficulty_percent"]
+    columns = [
+        "Spanish_limited_percent",
+        "AAPI_limited_percent",
+        "hearing_difficulty_percent",
+    ]
     for col in columns:
         assert data[col].isna().sum() == 0  # no missing value
         assert data[col].min() >= 0  # no negative value
@@ -93,13 +99,13 @@ def main() -> None:
 
     count_missing_data(
         language_raw_data,
-        [LANGUAGE_ALL] +
-        SPANISH_LIMITED +
-        ASIAN_PACFIC_LIMITED
+        ([LANGUAGE_ALL] + SPANISH_LIMITED +
+         ASIAN_PACFIC_LIMITED)
     )
-    count_missing_data(hearing_raw_data,
-                       ALL_HEARING_VARS +
-                       HEARING_DIFFICULTY_VARS)
+    count_missing_data(
+        hearing_raw_data,
+        ALL_HEARING_VARS + HEARING_DIFFICULTY_VARS
+        )
     small_tracts = language_raw_data[
         language_raw_data[LANGUAGE_ALL] < MIN_POPULATION_SIZE
     ]

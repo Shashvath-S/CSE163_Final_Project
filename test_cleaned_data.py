@@ -3,7 +3,16 @@ from clean_data import clean_language_data, clean_hearing_data
 import numpy as np
 
 
-def build_language_row(geoid: str, total: str, l50: str, l51: str, l52: str, l60: str, l61: str, l62: str) -> dict[str, str]:
+def build_language_row(
+    geoid: str,
+    total: str,
+    l50: str,
+    l51: str,
+    l52: str,
+    l60: str,
+    l61: str,
+    l62: str
+) -> dict[str, str]:
     return {
         "GEOID": geoid,
         "B16004_046E": total,
@@ -16,7 +25,17 @@ def build_language_row(geoid: str, total: str, l50: str, l51: str, l52: str, l60
     }
 
 
-def build_hearing_row(geoid: str, h15: str, h18: str, h34: str, h37: str, h16: str, h19: str, h35: str, h38: str) -> dict[str, str]:
+def build_hearing_row(
+    geoid: str,
+    h15: str,
+    h18: str,
+    h34: str,
+    h37: str,
+    h16: str,
+    h19: str,
+    h35: str,
+    h38: str,
+) -> dict[str, str]:
     return {
         "GEOID": geoid,
         "B18102_015E": h15,

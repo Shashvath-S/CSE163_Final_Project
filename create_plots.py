@@ -17,10 +17,8 @@ def main() -> None:
     fig, ax = plt.subplots()
 
     sns.scatterplot(
-        data=tracts,
-        x="Spanish_limited_percent",
-        y="hearing_difficulty_percent",
-        ax=ax
+        data=tracts, x="Spanish_limited_percent",
+        y="hearing_difficulty_percent", ax=ax
     )
     ax.set_xlabel("Spanish Limited English (%)")
     ax.set_ylabel("Hearing Difficulty (%)")
@@ -30,10 +28,8 @@ def main() -> None:
     fig, ax = plt.subplots()
 
     sns.scatterplot(
-        data=tracts,
-        x="AAPI_limited_percent",
-        y="hearing_difficulty_percent",
-        ax=ax
+        data=tracts, x="AAPI_limited_percent",
+        y="hearing_difficulty_percent", ax=ax
     )
     ax.set_xlabel("AAPI Limited English (%)")
     ax.set_ylabel("Hearing Difficulty (%)")
