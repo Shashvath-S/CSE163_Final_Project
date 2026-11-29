@@ -20,7 +20,9 @@ def find_top_quartile_tracts(
 ) -> gpd.GeoDataFrame:
     high_language_tracts = data[language_col] >= language_cutoff
     high_hearing_tracts = data["hearing_difficulty_percent"] >= hearing_cutoff
-    return [high_language_tracts & high_hearing_tracts]
+    print(type(high_language_tracts))
+    print(type(high_hearing_tracts))
+    return data[high_language_tracts & high_hearing_tracts]
 
 
 def get_overlap(
@@ -39,9 +41,9 @@ def result_check(
     assert (spanish_data["Spanish_limited_percent"] >=
             top_quartile["Spanish"]).all()
     assert (spanish_data["hearing_difficulty_percent"] >=
-            top_quartile["AAPI"]).all()
-    assert (aapi_data["AAPI_limited_percent"] >=
             top_quartile["hearing"]).all()
+    assert (aapi_data["AAPI_limited_percent"] >=
+            top_quartile["AAPI"]).all()
     assert (aapi_data["hearing_difficulty_percent"] >=
             top_quartile["hearing"]).all()
     assert len(overlap) <= min(len(spanish_data), len(aapi_data))
@@ -55,9 +57,15 @@ def plot_map(
 ) -> None:
     fig, ax = plt.subplots(figsize=(10, 10))
     data.plot(ax=ax, color="lightgray", edgecolor="white")
-    spanish_data.plot(ax=ax, color="orange", label="Spanish Top Quartile")
-    aapi_data.plot(ax=ax, color="blue", label="AAPI Top Quartile")
-    overlap.plot(ax=ax, color="red", label="Overlap of Spanish and AAPI")
+    spanish_data.plot(ax=ax,
+                      color="orange",
+                      label="Spanish and Hearing Top Quartile")
+    aapi_data.plot(ax=ax,
+                   color="blue",
+                   label="AAPI and Hearing Top Quartile")
+    overlap.plot(ax=ax,
+                 color="red",
+                 label="Spanish/AAPI and Hearing Top Quartile Overlap")
     ax.set_title(
         """King County Tracts that are Large in Both Limited English
         and Hearing Difficulty Ages 65+"""
@@ -85,6 +93,7 @@ def main() -> None:
         top_quartile["AAPI"],
         top_quartile["hearing"]
     )
+    print(type(spanish_data))
     overlap = get_overlap(spanish_data, aapi_data)
 
     print("Total Spanish Top Quartile tracts: ", len(spanish_data))
