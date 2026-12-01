@@ -2,6 +2,8 @@
 Runs the files in order of this project
 """
 
+import rq3_test
+import rq3
 import download_acs
 import clean_data
 import test_data
@@ -22,7 +24,12 @@ def main() -> None:
     print("5. Create Plots")
     create_plots.main()
     print("6. Check Validity of data")
+    print("End of Research Questions 1 and 2 Code.")
     validity.main()
+    print("7. Run Research Question 3 Code.")
+    rq3.main()
+    print("8. Check Research Question 3 Code.")
+    rq3_test.main()
     print("All code ran successfully!")
 
 
