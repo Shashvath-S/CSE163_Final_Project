@@ -57,13 +57,13 @@ def plot_map(
     data.plot(ax=ax, color="lightgray", edgecolor="white")
     spanish_data.plot(ax=ax,
                       color="orange",
-                      label="Spanish and Hearing Top Quartile")
+                      label="Spanish and Hearing Difficulty Top Quartile")
     aapi_data.plot(ax=ax,
                    color="blue",
-                   label="AAPI and Hearing Top Quartile")
+                   label="AAPI and Hearing Difficulty Top Quartile")
     overlap.plot(ax=ax,
                  color="red",
-                 label="Spanish/AAPI and Hearing Top Quartile Overlap")
+                 label="Spanish/AAPI and Hearing Difficulty Top Quartile Overlap")
     ax.set_title(
         """King County Tracts that are Large in Both Limited English
         and Hearing Difficulty Ages 65+"""
@@ -91,7 +91,7 @@ def main() -> None:
         top_quartile["AAPI"],
         top_quartile["hearing"]
     )
-    print(type(spanish_data))
+
     overlap = get_overlap(spanish_data, aapi_data)
 
     print("Total Spanish Top Quartile tracts: ", len(spanish_data))
