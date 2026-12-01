@@ -20,8 +20,6 @@ def find_top_quartile_tracts(
 ) -> gpd.GeoDataFrame:
     high_language_tracts = data[language_col] >= language_cutoff
     high_hearing_tracts = data["hearing_difficulty_percent"] >= hearing_cutoff
-    print(type(high_language_tracts))
-    print(type(high_hearing_tracts))
     return data[high_language_tracts & high_hearing_tracts]
 
 
