@@ -4,6 +4,8 @@ import seaborn as sns
 from scipy import stats
 from clean_data import OUTPUT_PATH
 
+sns.set_theme()
+
 COLS = ["Spanish_limited_percent",
         "AAPI_limited_percent",
         "hearing_difficulty_percent"
