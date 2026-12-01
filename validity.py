@@ -6,7 +6,8 @@ from clean_data import OUTPUT_PATH
 
 COLS = ["Spanish_limited_percent",
         "AAPI_limited_percent",
-        "hearing_difficulty_percent"]
+        "hearing_difficulty_percent"
+        ]
 
 
 def plot_hist(df: gpd.GeoDataFrame) -> None:
@@ -36,6 +37,15 @@ def tests(df: gpd.GeoDataFrame, language_col: str) -> None:
     print(f"Spearman rho = {spearman_corr[0]}, p = {spearman_corr[1]}")
 
 
+def test_nonzero_spearman(df: gpd.GeoDataFrame, language_col: str):
+    nonzero_tracts = df[df[language_col] > 0]
+    spearman_corr = stats.spearmanr(
+        nonzero_tracts[language_col],
+        nonzero_tracts["hearing_difficulty_percent"]
+    )
+    return spearman_corr
+
+
 def main() -> None:
     df = gpd.read_file(OUTPUT_PATH)
     plot_hist(df)
@@ -43,6 +53,19 @@ def main() -> None:
     print(df[COLS].skew())
     tests(df, "Spanish_limited_percent")
     tests(df, "AAPI_limited_percent")
+
+    spanish_nonzero_spearman = test_nonzero_spearman(
+        df,
+        "Spanish_limited_percent"
+        )
+    print(f"""Spanish nonzero rho = {spanish_nonzero_spearman[0]},
+          p = {spanish_nonzero_spearman[1]}""")
+    aapi_nonzero_spearman = test_nonzero_spearman(
+        df,
+        "AAPI_limited_percent"
+        )
+    print(f"""AAPI nonzero rho = {aapi_nonzero_spearman[0]},
+          p = {aapi_nonzero_spearman[1]}""")
 
 
 if __name__ == "__main__":
