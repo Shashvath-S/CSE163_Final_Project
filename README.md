@@ -12,12 +12,18 @@ Python Files:
 * create_plots.py: Creates the plots needed for the EDA
 * test_cleaned_data.py: tests if the calculations done for the created columns were correct
 * validity.py: checks the statistical validity of the data.
+* rq3.py: Finds top quartile for Spanish and AAPI limited-English and hearing difficulty among adults aged 65+, marks them, and maps the corresponding tracts and overlap tracts
+* rq3_test.py: Tests rq3.py functions on a manually created dataset to check that the marked top quartile tracts are accurate
 
 How to run:
-1. Unzip the data files into project root folder
-2. Run python main.py. It uses the saved CSVs, does not refetch the data with the API key.
+1. Install MiniConda
+2. In the project's root folder, create the virtual environemnt with the following code in the terminal:
+   conda env create -f environment.yml
+3. Activate it in the terminal: conda activate cse163
+4. Unzip the data files into project root folder
+5. Run python main.py in the terminal. It uses the saved CSVs, does not refetch the data with the API key.
 
 If you want to refetch the data:
 1. Get a free key at https://api.census.gov/data/key_signup.html
 2. Save it in an .env file, with variable name CENSUS_API_KEY={insert your key}
-3. Run python download_acs.py
+3. Run python download_acs.py in the terminal.
