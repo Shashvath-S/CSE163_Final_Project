@@ -54,7 +54,8 @@ def plot_map(
     overlap: gpd.GeoDataFrame,
 ) -> None:
     fig, ax = plt.subplots(figsize=(10, 10))
-    data.plot(ax=ax, color="lightgray", edgecolor="white")
+    data.plot(ax=ax, color="lightgray", edgecolor="white",
+              label="All Other Tracts")
     spanish_data.plot(ax=ax,
                       color="orange",
                       label="Spanish and Hearing Difficulty Top Quartile")
@@ -68,7 +69,11 @@ def plot_map(
         """King County Tracts that are Large in Both Limited English
         and Hearing Difficulty Ages 65+"""
     )
-    ax.legend()
+    # To make other tracts not be reported first in legend
+    handles, labels = ax.get_legend_handles_labels()
+    order = [1, 2, 3, 0]
+    
+    ax.legend([handles[i] for i in order], [labels[i] for i in order])
     ax.set_axis_off()
     os.makedirs("rq3_figure", exist_ok=True)
     plt.savefig("rq3_figure/map.png", bbox_inches="tight")
