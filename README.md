@@ -25,5 +25,6 @@ How to run:
 
 If you want to refetch the data:
 1. Get a free key at https://api.census.gov/data/key_signup.html
-2. Save it in an .env file, with variable name CENSUS_API_KEY={insert your key}
-3. Run python download_acs.py in the terminal.
+2. Save it in an .env file, with variable name CENSUS_API_KEY=your_key
+3. Delete the following two files: b16004_raw.csv and b18102_raw.csv
+4. Run python main.py in the terminal

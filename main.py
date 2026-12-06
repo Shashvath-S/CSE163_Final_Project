@@ -10,6 +10,7 @@ import test_data
 import test_clean_data
 import create_plots
 import validity
+import os
 
 
 def main() -> None:
@@ -18,7 +19,10 @@ def main() -> None:
     testing, and graphing the data.
     """
     print("1. Fetch and Download data")
-    download_acs.main()
+    if os.path.exists("data/b16004_raw.csv") and os.path.exists("data/b18102_raw.csv"):
+        print("Using saved CSVs, skipping fetching and download from ACS API.")
+    else:
+        download_acs.main()
     print("2. Clean data")
     clean_data.main()
     print("3. Test Cleaning Logic of data")
