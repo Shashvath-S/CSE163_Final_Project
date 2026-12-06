@@ -10,7 +10,7 @@ Python Files:
 * clean_data.py: removes missing data and creates the columns needed with the data for analysis
 * test_data.py: asserts that there are no negative codes, 482 unique tracts with 11-digit GEOIDs are there, percentages are between 0 and 100, and every tract matches a corresponding TIGER tract
 * create_plots.py: Creates the plots needed for the EDA
-* test_cleaned_data.py: tests if the calculations done for the created columns were correct
+* test_clean_data.py: tests if the calculations done for the created columns were correct
 * validity.py: checks the statistical validity of the data.
 * rq3.py: Finds top quartile for Spanish and AAPI limited-English and hearing difficulty among adults aged 65+, marks them, and maps the corresponding tracts and overlap tracts
 * rq3_test.py: Tests rq3.py functions on a manually created dataset to check that the marked top quartile tracts are accurate
