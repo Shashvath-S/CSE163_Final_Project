@@ -1,5 +1,9 @@
+"""
+Tests the create functions from clean_data.py.
+"""
+
 import pandas as pd
-from clean_data import clean_language_data, clean_hearing_data
+from clean_data import create_language_shares, create_hearing_shares
 import numpy as np
 
 
@@ -13,6 +17,9 @@ def build_language_row(
     l61: str,
     l62: str
 ) -> dict[str, str]:
+    """
+    Manually create language row from known ACS data.
+    """
     return {
         "GEOID": geoid,
         "B16004_046E": total,
@@ -36,6 +43,9 @@ def build_hearing_row(
     h35: str,
     h38: str,
 ) -> dict[str, str]:
+    """
+    Manually create hearing row from known ACS data.
+    """
     return {
         "GEOID": geoid,
         "B18102_015E": h15,
@@ -50,6 +60,10 @@ def build_hearing_row(
 
 
 def main() -> None:
+    """
+    Tests create_language_shares and create_hearing_shares functions
+    from clean_data.py against manually calculated tract math.
+    """
     custom_language_df = pd.DataFrame(
         [
             build_language_row("53033032221", 622, 0, 0, 0, 32, 0, 0),
@@ -69,8 +83,8 @@ def main() -> None:
         ]
     )
 
-    result_df = clean_language_data(custom_language_df).merge(
-        clean_hearing_data(custom_hearing_df), on="GEOID"
+    result_df = create_language_shares(custom_language_df).merge(
+        create_hearing_shares(custom_hearing_df), on="GEOID"
     )
 
     expected_result = {

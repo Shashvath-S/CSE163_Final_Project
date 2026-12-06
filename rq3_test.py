@@ -1,3 +1,7 @@
+"""
+Tests rq3.py top-quartile and overlap functions.
+"""
+
 import pandas as pd
 from rq3 import find_top_quartile_tracts, get_overlap
 
@@ -7,6 +11,11 @@ HEARING_TEST_CUTOFF = 10.0
 
 
 def create_test_data() -> pd.DataFrame:
+    """
+    Creates test DataFrame of six of the tracts that 
+    met the 75th percentile cutoff to test the functions
+    that find the top-quartile and overlap in rq3.py.
+    """
     test_df = pd.DataFrame()
     test_df["GEOID"] = [
         "53033030203",
@@ -48,6 +57,10 @@ def create_test_data() -> pd.DataFrame:
 
 
 def test_find_top_quartile_tracts(df: pd.DataFrame) -> None:
+    """
+    Tests the find_top_quartile_tracts in rq3.py and asserts that
+    the function identified the right tracts.
+    """
     spanish_data = find_top_quartile_tracts(
         df, "Spanish_limited_percent", SPANISH_TEST_CUTOFF, HEARING_TEST_CUTOFF
     )
@@ -69,6 +82,10 @@ def test_find_top_quartile_tracts(df: pd.DataFrame) -> None:
 
 
 def test_get_overlap(df: pd.DataFrame) -> None:
+    """
+    Tests the get_overlap function in rq3.py and asserts
+    that the right tracts were marked as overlap.
+    """
     spanish_data = find_top_quartile_tracts(
         df, "Spanish_limited_percent", SPANISH_TEST_CUTOFF, HEARING_TEST_CUTOFF
     )
@@ -85,6 +102,10 @@ def test_get_overlap(df: pd.DataFrame) -> None:
 
 
 def main() -> None:
+    """
+    Runs tests on rq3.py functions and prints if
+    the tests were successful.
+    """
     df = create_test_data()
     test_find_top_quartile_tracts(df)
     test_get_overlap(df)

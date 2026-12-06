@@ -1,3 +1,7 @@
+"""
+Generates scatterplots and map from cleaned tract data.
+"""
+
 import geopandas as gpd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -7,6 +11,10 @@ sns.set_theme()
 
 
 def main() -> None:
+    """
+    Creates and saves visualizations for report
+    and prints statistics summary.
+    """
     tracts = gpd.read_file("data/cleaned_tracts.gpkg")
     os.makedirs("plots", exist_ok=True)
 

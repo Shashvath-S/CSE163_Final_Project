@@ -1,3 +1,9 @@
+"""
+Validates cleaned_tracts.gpkg against raw known
+data from ACS CSVs and TIGER/Line shapefile
+boundaries.
+"""
+
 import geopandas as gpd
 import pandas as pd
 from clean_data import (
@@ -14,7 +20,10 @@ from clean_data import (
 )
 
 
-def pick_high_tracts(cleaned_data: gpd.GeoDataFrame) -> list[str]:
+def pick_sample_tract_data(cleaned_data: gpd.GeoDataFrame) -> list[str]:
+    """
+    Picks sample, extreme, and boundary cases to test.
+    """
     random_tract = cleaned_data["GEOID"].iloc[0]
     high_spanish_tract = cleaned_data.sort_values(
         "Spanish_limited_percent", ascending=False
@@ -37,6 +46,10 @@ def show_tract_data(
     hearing_raw_df: gpd.GeoDataFrame,
     cleaned_data: gpd.GeoDataFrame,
 ) -> None:
+    """
+    Prints raw and cleaned data for language and hearing values
+    on a given GEOID.
+    """
     language_geoid_row = language_raw_df[language_raw_df["GEOID"] == geoid]
     hearing_geoid_row = hearing_raw_df[hearing_raw_df["GEOID"] == geoid]
     cleaned_geoid_row = cleaned_data[cleaned_data["GEOID"] == geoid]
@@ -62,13 +75,19 @@ def show_tract_data(
     print()
 
 
-def count_missing_data(df: gpd.GeoDataFrame, columns: list[str]) -> None:
+def check_for_missing_data(df: gpd.GeoDataFrame, columns: list[str]) -> None:
+    """
+    Checks if there is missing data in the given columns.
+    """
     for column in columns:
         missing_data = df[df[column] < 0]
         assert len(missing_data) == 0, column + " has missing data."
 
 
 def assert_clean_data(data: gpd.GeoDataFrame) -> None:
+    """
+    Asserts that tract count, GEOIDs, and percents are valid.
+    """
     assert len(data) == 482
     geoids_len = data["GEOID"].str.len()
     assert (geoids_len == 11).all(), "Some GEOIDS not length 11"
@@ -85,24 +104,28 @@ def assert_clean_data(data: gpd.GeoDataFrame) -> None:
 
 
 def main() -> None:
+    """
+    Validates cleaned_tracts.gpkg against raw ACS CSV data
+    to ensure no data went missing.
+    """
     language_raw_data = pd.read_csv(LANGUAGE_PATH, dtype={"GEOID": str})
     hearing_raw_data = pd.read_csv(HEARING_PATH, dtype={"GEOID": str})
     cleaned_data = gpd.read_file(OUTPUT_PATH)
     print(cleaned_data["GEOID"].dtype, cleaned_data["GEOID"].iloc[0])
     print(language_raw_data["GEOID"].dtype, language_raw_data["GEOID"].iloc[0])
 
-    for geoid in pick_high_tracts(cleaned_data):
+    for geoid in pick_sample_tract_data(cleaned_data):
         show_tract_data(geoid,
                         language_raw_data,
                         hearing_raw_data,
                         cleaned_data)
 
-    count_missing_data(
+    check_for_missing_data(
         language_raw_data,
         ([LANGUAGE_ALL] + SPANISH_LIMITED +
          ASIAN_PACFIC_LIMITED)
     )
-    count_missing_data(
+    check_for_missing_data(
         hearing_raw_data,
         ALL_HEARING_VARS + HEARING_DIFFICULTY_VARS
         )
