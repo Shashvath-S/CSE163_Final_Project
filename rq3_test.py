@@ -12,7 +12,7 @@ HEARING_TEST_CUTOFF = 10.0
 
 def create_test_data() -> pd.DataFrame:
     """
-    Creates test DataFrame of six of the tracts that 
+    Creates test DataFrame of six of the tracts that
     met the 75th percentile cutoff to test the functions
     that find the top-quartile and overlap in rq3.py.
     """

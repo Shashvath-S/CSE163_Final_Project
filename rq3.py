@@ -87,7 +87,8 @@ def plot_map(
                    label="AAPI and Hearing Difficulty Top Quartile")
     overlap.plot(ax=ax,
                  color="red",
-                 label="Spanish/AAPI and Hearing Difficulty Top Quartile Overlap")
+                 label=("Spanish/AAPI and Hearing Difficulty "
+                        "Top Quartile Overlap"))
     ax.set_title(
         """King County Tracts that are Large in Both Limited English
         and Hearing Difficulty Ages 65+"""
@@ -95,7 +96,7 @@ def plot_map(
     # To make other tracts not be reported first in legend
     handles, labels = ax.get_legend_handles_labels()
     order = [1, 2, 3, 0]
-    
+
     ax.legend([handles[i] for i in order], [labels[i] for i in order])
     ax.set_axis_off()
     os.makedirs("rq3_figure", exist_ok=True)

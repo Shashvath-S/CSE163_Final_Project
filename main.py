@@ -19,7 +19,8 @@ def main() -> None:
     testing, and graphing the data.
     """
     print("1. Fetch and Download data")
-    if os.path.exists("data/b16004_raw.csv") and os.path.exists("data/b18102_raw.csv"):
+    if (os.path.exists("data/b16004_raw.csv") and
+            os.path.exists("data/b18102_raw.csv")):
         print("Using saved CSVs, skipping fetching and download from ACS API.")
     else:
         download_acs.main()
